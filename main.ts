@@ -11,6 +11,9 @@ const outputPath = join(outputDir, "entry.txt");
 if (LINE.length < 1 || LINE.length > 140) {
   throw new Error(`Entry must be 1-140 characters, got ${LINE.length}.`);
 }
+if (/[\u0000-\u001f\u007f]/.test(LINE)) {
+  throw new Error("Entry must be plain text with no control characters.");
+}
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("Entry must be a single line.");
 }
